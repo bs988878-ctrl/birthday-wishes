@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Divyanshi!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    color: #333;
+  }
+  #playSong {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-family: 'Pacifico', cursive;
+    background: #ff1493;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 20, 147, 0.7);
+    transition: background 0.3s ease;
+    max-width: 220px;
+    text-align: center;
+  }
+  #playSong:hover {
+    background: #ff69b4;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 20px;
+    padding: 30px;
+    max-width: 2400px;
+    margin: auto;
+  }
+  .column {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 15px rgba(255, 182, 193, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 350px;
+  }
+  .column h2 {
+    font-family: 'Pacifico', cursive;
+    color: #d6336c;
+    margin-bottom: 15px;
+  }
+  #wishes {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-align: center;
+    color: #b2225e;
+  }
+  #countdown {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #d6336c;
+    text-align: center;
+  }
+  #countdown span {
+    display: inline-block;
+    min-width: 60px;
+    background: #ffc0cb;
+    border-radius: 10px;
+    margin: 5px;
+    padding: 10px 0;
+    color: #800020;
+  }
+  #countdown label {
+    display: block;
+    font-size: 0.8rem;
+    color: #800020;
+    margin-top: 5px;
+  }
+  #first-call img,
+  #new-column img,
+  #lovely-moments-column img,
+  #mee-column img,
+  #herr-column img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(255, 182, 193, 0.5);
+  }
+  #gift-box {
+    text-align: center;
+    background: #fff0f5;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(255, 182, 193, 0.5);
+    padding: 30px 20px;
+    user-select: none;
+  }
+  #gift-box .box {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    border-radius: 25px;
+    box-shadow: 0 6px 15px rgba(255, 20, 147, 0.7);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    font-family: 'Pacifico', cursive;
+    user-select: none;
+  }
+  #gift-box .box:active {
+    transform: scale(0.95);
+  }
+  #messages {
+    margin-top: 25px;
+    font-size: 1rem;
+    color: #800020;
+    min-height: 120px;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: inset 0 0 10px #ffb6c1;
+    white-space: pre-line;
+  }
+  /* Style for the added text column */
+  .container > div[style*="background: transparent"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1rem !important;
+    color: #d6336c !important;
+    font-family: 'Pacifico', cursive !important;
+    min-height: auto !important;
+  }
+  @media (max-width: 1400px) {
+    .container {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<button id="playSong">Play music (Click it)</button>
+
+<div class="container">
+  <!-- 1st column: Happy Wishes -->
+  <div class="column" id="wishes-column">
+    <h2>Happy Wishes</h2>
+    <div id="wishes">
+      <p>Dear Divyanshi,</p>
+      <p>Wishing you a day filled with love, laughter, and endless joy! May your birthday be as wonderful and special as you are to me.</p>
+      <p>Though miles apart, my heart celebrates with you today. Happy Birthday, bestie! 🎉💖</p>
+    </div>
+  </div>
+
+  <!-- 2nd column: Countdown -->
+  <div class="column" id="countdown-column">
+    <h2>Countdown to Your Birthday</h2>
+    <div id="countdown">
+      <div><span id="days">00</span><label>Days</label></div>
+      <div><span id="hours">00</span><label>Hours</label></div>
+      <div><span id="minutes">00</span><label>Minutes</label></div>
+      <div><span id="seconds">00</span><label>Seconds</label></div>
+      <div style="margin-top: 15px; font-weight: 600; font-size: 1rem; color: #d6336c;" id="birthday-day"></div>
+    </div>
+  </div>
+
+  <!-- Added text between Countdown and Our First Call -->
+  <div class="column" style="background: transparent; box-shadow: none; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #d6336c; font-family: 'Pacifico', cursive;">
+    Do you remember Divyanshi😌
+  </div>
+
+  <!-- 3rd column: Our First Call -->
+  <div class="column" id="first-call-column">
+    <h2>Our First Call</h2>
+    <div id="first-call" style="text-align: center;">
+      <a href="https://ibb.co/mrB3TdJd" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.ibb.co/mrB3TdJd/image.png" alt="Our First Call Image" />
+      </a>
+    </div>
+  </div>
+
+  <!-- 4th column: Lovely Conversations -->
+  <div class="column" id="new-column">
+    <h2>Lovely Conversations</h2>
+    <img src="https://i.ibb.co/CNp16wg/image.png" alt="Lovely Conversations Image" />
+  </div>
+
+  <!-- 5th column: Lovely Moments -->
+  <div class="column" id="lovely-moments-column">
+    <h2>Lovely Moments</h2>
+    <img src="https://i.ibb.co/GQjYSmWN/image.png" alt="Lovely Moments Image" />
+  </div>
+
+  <!-- 6th column: Mee!! -->
+  <div class="column" id="mee-column">
+    <h2>Mee!!</h2>
+    <img src="https://i.ibb.co/DPJw4TXD/image.png" alt="Mee!! Image" />
+  </div>
+
+  <!-- 7th column: Herr😭🤌 -->
+  <div class="column" id="herr-column">
+    <h2>Herr😭🤌</h2>
+    <a href="https://ibb.co/ZkGTgrX" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ibb.co/ZkGTgrX/image.png" alt="Herr Image" />
+    </a>
+  </div>
+
+  <!-- 8th column: Gift Box -->
+  <div class="column" id="gift-box-column">
+    <h2>Gift Box</h2>
+    <div id="gift-box">
+      <div class="box" id="gift-box-button" title="Tap it 3 times!">Tap it (3 times)</div>
+      <div id="messages"></div>
+      <audio id="birthday-song" src="https://actions.google.com/sounds/v1/human_voices/happy_birthday_song.ogg" preload="auto"></audio>
+    </div>
+  </div>
+</div>
+
+<!-- Background birthday song audio -->
+<audio id="background-birthday-song" src="https://actions.google.com/sounds/v1/human_voices/happy_birthday_song.ogg" autoplay loop muted playsinline></audio>
+
+<script>
+  // Countdown timer
+  function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    const birthday = new Date(year, 9, 11, 0, 0, 0); // October 11
+    if (now > birthday) {
+      birthday.setFullYear(year + 1);
+      year++;
+    }
+    const diff = birthday - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('birthday-day').textContent = birthday.toLocaleDateString(undefined, options);
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Gift box messages
+  const giftBox = document.getElementById('gift-box-button');
+  const messagesDiv = document.getElementById('messages');
+  const audio = document.getElementById('birthday-song');
+
+  const messages = [
+    `Heyy, Happy Birthday Divyanshi janamdin ke bhot bhot mubaraka jii😋. Tujhse milna ka bhot man toh h but ky kru yr😭. Kash tu yha hoti tra birthday mnate sth ma mza aata but koi nhi tu apni family ke sth or vha ke friends ke sth apna birthday mnana okieee👻💗`,
+    `Happy birthday Divyanshi jii hazaro saal jiyo tum😆. Ye lijiye apka gift🫴🏻🎁. Hehehee😁`,
+    `Hamesha khush rhna tu apni family and friends ke sth yr tu bhot jda acchi h lovee youu😭(Sorry agr jda bol diya ho toh👉🏻👈🏻) miss youu so much love you bhi😭😅`
+  ];
+
+  let tapCount = 0;
+
+  giftBox.addEventListener('click', () => {
+    tapCount++;
+    if (tapCount === 1) {
+      audio.currentTime = 0;
+      audio.play();
+    }
+    if (tapCount <= messages.length) {
+      messagesDiv.textContent = messages[tapCount - 1];
+    } else {
+      tapCount = 0;
+      messagesDiv.textContent = '';
+    }
+  });
+
+  // Background audio unmute on interaction
+  const bgAudio = document.getElementById('background-birthday-song');
+  function unmuteAudio() {
+    bgAudio.muted = false;
+    bgAudio.play().catch(() => { bgAudio.muted = true; });
+    window.removeEventListener('click', unmuteAudio);
+    window.removeEventListener('touchstart', unmuteAudio);
+  }
+  window.addEventListener('load', () => {
+    bgAudio.play().catch(() => {
+      window.addEventListener('click', unmuteAudio);
+      window.addEventListener('touchstart', unmuteAudio);
+    });
+  });
+
+  // Happy Birthday melody player with infinite loop and toggle
+  const notes = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+    G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25,
+    D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+  };
+
+  const melody = [
+    {note: 'G4', duration: 400}, {note: 'G4', duration: 400}, {note: 'A4', duration: 800}, {note: 'G4', duration: 800}, {note: 'C5', duration: 800}, {note: 'B4', duration: 1600},
+    {note: 'G4', duration: 400}, {note: 'G4', duration: 400}, {note: 'A4', duration: 800}, {note: 'G4', duration: 800}, {note: 'D5', duration: 800}, {note: 'C5', duration: 1600},
+    {note: 'G4', duration: 400}, {note: 'G4', duration: 400}, {note: 'G5', duration: 800}, {note: 'E5', duration: 800}, {note: 'C5', duration: 800}, {note: 'B4', duration: 800}, {note: 'A4', duration: 1600},
+    {note: 'F5', duration: 400}, {note: 'F5', duration: 400}, {note: 'E5', duration: 800}, {note: 'C5', duration: 800}, {note: 'D5', duration: 800}, {note: 'C5', duration: 1600}
+  ];
+
+  function playTone(freq, duration, context) {
+    return new Promise(resolve => {
+      const oscillator = context.createOscillator();
+      const gainNode = context.createGain();
+      oscillator.connect(gainNode);
+      gainNode.connect(context.destination);
+      oscillator.type = 'sine';
+      oscillator.frequency.value = freq;
+      gainNode.gain.setValueAtTime(0.2, context.currentTime);
+      oscillator.start();
+      setTimeout(() => {
+        gainNode.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.04);
+        oscillator.stop(context.currentTime + 0.05);
+        resolve();
+      }, duration);
+    });
+  }
+
+  let isPlaying = false;
+  let audioContext;
+  let stopRequested = false;
+
+  async function playMelodyLoop() {
+    if (isPlaying) return;
+    isPlaying = true;
+    stopRequested = false;
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    while (!stopRequested) {
+      for (const note of melody) {
+        if (stopRequested) break;
+        await playTone(notes[note.note], note.duration, audioContext);
+        await new Promise(r => setTimeout(r, 50));
+      }
+    }
+    isPlaying = false;
+    audioContext.close();
+  }
+
+  function stopMelody() {
+    stopRequested = true;
+  }
+
+  const playButton = document.getElementById('playSong');
+  playButton.addEventListener('click', () => {
+    if (!isPlaying) {
+      playMelodyLoop();
+      playButton.textContent = 'Stop music (Click it)';
+    } else {
+      stopMelody();
+      playButton.textContent = 'Play music (Click it)';
+    }
+  });
+</script>
+</body>
+        </html>
